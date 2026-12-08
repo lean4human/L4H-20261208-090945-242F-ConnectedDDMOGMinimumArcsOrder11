@@ -1,6 +1,7 @@
 -- trureturing-ref: 319003fd4fb142c40fd66dcc33ac1295944461b1
 import Target
-import D5.S3.Combinatorics.EdgeLabeling.DDMOGSparsest11
+import D5.S3.Combinatorics.EdgeLabeling.DDMOGSparsest24
+import DDMOGOrder11.Connected
 
 open scoped BigOperators
 open D5.S3.Combinatorics.EdgeLabeling
@@ -86,7 +87,7 @@ theorem wishpool_solution : wishpool_target_prop := by
   refine ⟨?_, paper_minimum_attained, ?_⟩
   · simpa only [DDMOGOrder11.arcCounts, DDMOGOrder11.arcCount,
       AceskaLortRippergerSparsest14.edgeCount, label_iff] using
-      DDMOGSparsest11.connectedArcCounts11_isLeast
+      DDMOGOrder11.connectedArcCounts11_isLeast
   · rintro m ⟨D, f, ho, hn, hf, rfl⟩
     have hdegree (v : Fin 11) : 0 < D.toSimpleGraphInclusive.degree v :=
       (SimpleGraph.degree_pos_iff_exists_adj _ _).mpr (hn v)
