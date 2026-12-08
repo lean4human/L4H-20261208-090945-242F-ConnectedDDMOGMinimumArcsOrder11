@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-090945-242F-ConnectedDDMOGMinimumArcsOrder11",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the minimum number of arcs in a connected difference distance magic oriented graph (DDMOG) on exactly 11 vertices. Prove that a connected example with exactly 18 arcs exists and that every such connected graph has at least 18 arcs. Compare this minimum with $MS(11)=17$, the minimum for 11-vertex DDMOGs with no isolated vertices in Theorem 1.14 and Table 2. The connected minimum is larger by one arc.",
+          "title": "Minimum arc count of a connected difference distance magic oriented graph on 11 vertices",
+          "value": "At order 11, requiring the underlying graph to be connected raises the sharp arc minimum from 17 to 18."
+        },
+        "zh": {
+          "statement": "求恰有 11 个顶点的连通差分距离魔术定向图（DDMOG）的最小弧数。证明存在恰有 18 条弧的 11 阶连通 DDMOG，且每个这样的连通图至少有 18 条弧。将该最小值与定理 1.14 和表 2 给出的 11 阶无孤立点 DDMOG 的最小弧数 $MS(11)=17$ 比较。要求连通使最小弧数增加一条。",
+          "title": "11 阶连通差分距离魔术定向图的最小弧数",
+          "value": "在 11 阶，要求底层无向图连通使最小弧数由 17 增至 18。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2, p. 5, both clauses of Question 1.15 at n = 11. Definitions 1.1–1.2 and 1.13, Theorem 1.14 and Table 2, Lemma 3.1 and Proposition 3.2.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.15 and established the no-isolated-vertex minimum MS(11) = 17 in Theorem 1.14 and Table 2. Their companion data cited in Proposition 3.2 supplies a 17-arc witness. Lemma 3.1 gives the degree-sum lower bound using the incidence restriction from Altman et al., restated as Lemma 1.3. TrureTuring's pinned connectedArcCounts11_isLeast gives the connected 18-arc witness and the 18-arc lower bound.",
+        "revision": "9f4f1048b27a311b703af88d3303097965f46b8e",
+        "sha256": "a456993eac7ec8cdfda553dd13fe9410e7cb6f1b2204da26582f45dbc9e34812"
+      },
+      "state": "preparing",
+      "target_digest": "60b48f29f81465b5cc63f216d810198d7544360bd7c071cf2e4fa586168e9947"
+    }
+  }
 }
