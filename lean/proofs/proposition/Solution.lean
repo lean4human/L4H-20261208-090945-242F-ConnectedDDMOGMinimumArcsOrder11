@@ -24,7 +24,7 @@ private theorem label_iff (D : Digraph (Fin 11)) (f : Fin 11 → ℤ) :
       refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
       split <;> simp [mul_comm]
     simp only [hk, ← Finset.sum_mul] at hbalance
-    have hk0 : k = 0 := (mul_eq_zero.mp hbalance).resolve_left (ne_of_gt hsum)
+    have hk0 : k = 0 := (Int.mul_eq_zero.mp hbalance).resolve_left (ne_of_gt hsum)
     refine ⟨?_, 0, fun v => (hk v).trans hk0⟩
     simpa only [AceskaLortRippergerSparsest14.IsConsecutiveLabeling, Fintype.card_fin,
       Nat.cast_ofNat] using hb
