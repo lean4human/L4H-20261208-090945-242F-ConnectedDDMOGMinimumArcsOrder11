@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph is an orientation of a finite simple graph.",
+      "id": "finite-oriented-graph",
+      "lean_fragment": "∃ (D : Digraph (Fin 11)) (f : Fin 11 → ℤ),\n    Std.Asymm D.Adj",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A difference distance magic labeling is a bijection $f:V\\to\\{1,\\ldots,11\\}$ such that every vertex has the same integer weight $w_f(v)=\\sum_{u\\to v}f(u)-\\sum_{v\\to u}f(u)$.",
+      "id": "ddm-labeling",
+      "lean_fragment": "Set.BijOn f Set.univ (Set.Icc (1 : ℤ) 11) ∧ ∃ k : ℤ, ∀ v, weight D f v = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count every directed arc once.",
+      "id": "arc-count",
+      "lean_fragment": "Fintype.card {e : Fin 11 × Fin 11 // D.Adj e.1 e.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a connected example with exactly 18 arcs exists and that every such connected graph has at least 18 arcs.",
+      "id": "connected-minimum",
+      "lean_fragment": "IsLeast (DDMOGOrder11.arcCounts SimpleGraph.Connected) 18",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compare this minimum with $MS(11)=17$, the minimum for 11-vertex DDMOGs with no isolated vertices in Theorem 1.14 and Table 2. The connected minimum is larger by one arc.",
+      "id": "comparison-with-ms",
+      "lean_fragment": "IsLeast (DDMOGOrder11.arcCounts (fun G => ∀ v, ∃ u, G.Adj v u)) 17",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f4f1048b27a311b703af88d3303097965f46b8e",
+  "reading": {
+    "en": {
+      "contribution": "At order eleven the formal target records attainment and lower bounds for both graph classes. The minima 18 and 17 give a one-arc increase when connectedness is imposed.",
+      "credit": "Aceska, Lort and Ripperger asked the general connected-minimum question in arXiv:2606.16001v1 §4. Aceska, Lort, Ripperger and Wilcher posed the combined Question 1.15 in arXiv:2611.10196v1 §1.2 and established MS(11)=17 in Theorem 1.14 and Table 2. The order-eleven connected result is due to TrureTuring contributors, with the declaration fixed at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "The authors' search found no connected order-eleven DDMOG at the established no-isolate minimum of 17 arcs. Question 1.15 asks for the connected minimum and when it differs from that baseline.",
+      "statement": "Determine the minimum number of arcs in a connected difference distance magic oriented graph (DDMOG) on exactly 11 vertices. Prove that a connected example with exactly 18 arcs exists and that every such connected graph has at least 18 arcs. Compare this minimum with $MS(11)=17$, the minimum for 11-vertex DDMOGs with no isolated vertices in Theorem 1.14 and Table 2. The connected minimum is larger by one arc.",
+      "title": "Minimum arc count of a connected difference distance magic oriented graph on 11 vertices"
+    },
+    "zh": {
+      "contribution": "冻结目标给出 11 阶两类图各自的下界与达到例。两个最小值分别为 18 和 17，因此连通性使最小弧数增加一条。",
+      "credit": "Aceska、Lort 与 Ripperger 已在 arXiv:2606.16001v1 第 4 节提出一般连通最小弧数问题。Aceska、Lort、Ripperger 与 Wilcher 在 arXiv:2611.10196v1 第 1.2 节提出包含比较的第 1.15 问，并在定理 1.14 与表 2 给出 MS(11)=17。11 阶连通最小值由 TrureTuring 贡献者证明，固定声明位于提交 319003fd4fb142c40fd66dcc33ac1295944461b1。",
+      "motivation": "论文已确定 11 阶无孤立点图的最小弧数为 17，作者的搜索未找到达到该值的连通图。问题 1.15 询问连通最小值和它与基准不同的阶数。",
+      "statement": "求恰有 11 个顶点的连通差分距离魔术定向图（DDMOG）的最小弧数。证明存在恰有 18 条弧的 11 阶连通 DDMOG，且每个这样的连通图至少有 18 条弧。将该最小值与定理 1.14 和表 2 给出的 11 阶无孤立点 DDMOG 的最小弧数 $MS(11)=17$ 比较。要求连通使最小弧数增加一条。",
+      "title": "11 阶连通差分距离魔术定向图的最小弧数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-090945-242F-ConnectedDDMOGMinimumArcsOrder11",
+  "review_scope": {
+    "boundary_cases": "At eleven vertices every connected graph has positive degree. A no-isolate orientation can be disconnected. An admissible orientation may omit any number of underlying edges consistent with its graph class.",
+    "correspondence": {
+      "conclusion": "The connected class has least feasible arc count 18 and the class without isolated vertices has least feasible arc count 17.",
+      "correspondence": "The two IsLeast statements encode the respective witnesses and universal lower bounds. Their values yield a one-arc gap.",
+      "definitions": "Finite simple orientations, consecutive bijective integer labeling and common incoming-minus-outgoing weight follow Definitions 1.1–1.2. Definition 1.13 minimizes among DDMOGs without isolated vertices.",
+      "hypotheses": "Exactly eleven vertices, asymmetric adjacency, a DDM labeling, and the specified condition on the underlying undirected graph.",
+      "reviewer": "site-review-ZMvjQiD7Odxc7tszYPXgeUl6iiIvCsO38bzRJM3daSE",
+      "scope": "This record covers both clauses of Question 1.15 at n=11. The general positive-order question, the order 12, 24 and 25 instances, and the ornament questions have separate scopes.",
+      "source_statement": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 5, both clauses of Question 1.15 at n=11 and the preceding paragraph."
+    },
+    "dependencies": "Definitions 1.1–1.2 and 1.13, Theorem 1.14 and Table 2, Question 1.15, Lemma 3.1 and Proposition 3.2. The target uses Mathlib's asymmetric digraph adjacency, underlying simple graph, and IsLeast.",
+    "domains": "Digraph (Fin 11), labels in the integers and arc counts in the naturals. Relabeling any eleven-element carrier preserves the conditions.",
+    "nonvacuity": "The two finite witnesses attain the asserted minima. The exact companion matrix and the pinned 18-arc theorem were independently read.",
+    "preparer": "site-publication-9f4f1048b27a311b703af88d3303097965f46b8e",
+    "reviewer": "site-review-ZMvjQiD7Odxc7tszYPXgeUl6iiIvCsO38bzRJM3daSE",
+    "source_sha256": "a456993eac7ec8cdfda553dd13fe9410e7cb6f1b2204da26582f45dbc9e34812",
+    "target_digest": "60b48f29f81465b5cc63f216d810198d7544360bd7c071cf2e4fa586168e9947"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2, p. 5, both clauses of Question 1.15 at n = 11. Definitions 1.1–1.2 and 1.13, Theorem 1.14 and Table 2, Lemma 3.1 and Proposition 3.2.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.15 and established the no-isolated-vertex minimum MS(11) = 17 in Theorem 1.14 and Table 2. Their companion data cited in Proposition 3.2 supplies a 17-arc witness. Lemma 3.1 gives the degree-sum lower bound using the incidence restriction from Altman et al., restated as Lemma 1.3. TrureTuring's pinned connectedArcCounts11_isLeast gives the connected 18-arc witness and the 18-arc lower bound.",
+    "revision": "9f4f1048b27a311b703af88d3303097965f46b8e",
+    "sha256": "a456993eac7ec8cdfda553dd13fe9410e7cb6f1b2204da26582f45dbc9e34812"
+  },
+  "source_digest": "a456993eac7ec8cdfda553dd13fe9410e7cb6f1b2204da26582f45dbc9e34812",
+  "sources": {
+    "README.md": {
+      "sha256": "a456993eac7ec8cdfda553dd13fe9410e7cb6f1b2204da26582f45dbc9e34812"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nopen Classical in\n/-- The sum of incoming neighbor labels minus the sum of outgoing neighbor labels. -/\nnoncomputable def DDMOGOrder11.weight (D : Digraph (Fin 11)) (f : Fin 11 → ℤ)\n    (v : Fin 11) : ℤ :=\n  (∑ u, if u ∈ {u | D.Adj u v} then f u else 0) -\n    (∑ u, if u ∈ {u | D.Adj v u} then f u else 0)\n\nopen Classical in\n/-- The number of ordered adjacent pairs. -/\nnoncomputable def DDMOGOrder11.arcCount (D : Digraph (Fin 11)) : ℕ :=\n  Fintype.card {e : Fin 11 × Fin 11 // D.Adj e.1 e.2}\n\n/-- A bijection onto the consecutive labels with a common integer weight. -/\ndef DDMOGOrder11.IsDDMLabeling (D : Digraph (Fin 11)) (f : Fin 11 → ℤ) : Prop :=\n  Set.BijOn f Set.univ (Set.Icc (1 : ℤ) 11) ∧ ∃ k : ℤ, ∀ v, weight D f v = k\n\n/-- Asymmetry excludes loops and opposite arcs. The condition is on the underlying graph. -/\ndef DDMOGOrder11.arcCounts (condition : SimpleGraph (Fin 11) → Prop) : Set ℕ :=\n  {m | ∃ (D : Digraph (Fin 11)) (f : Fin 11 → ℤ),\n    Std.Asymm D.Adj ∧ condition D.toSimpleGraphInclusive ∧\n      IsDDMLabeling D f ∧ arcCount D = m}\n\n/-- Question 1.15 at order eleven, including the comparison with the no-isolate minimum. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast (DDMOGOrder11.arcCounts SimpleGraph.Connected) 18 ∧\n    IsLeast (DDMOGOrder11.arcCounts (fun G => ∀ v, ∃ u, G.Adj v u)) 17\n",
+    "state": "preparing",
+    "target_digest": "60b48f29f81465b5cc63f216d810198d7544360bd7c071cf2e4fa586168e9947"
+  },
+  "target_id": "proposition"
+}

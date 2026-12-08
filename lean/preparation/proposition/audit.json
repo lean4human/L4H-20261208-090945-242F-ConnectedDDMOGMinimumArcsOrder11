@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order is fixed at eleven. Graphs with some missing edges remain in the domain.",
+      "clause": "finite-oriented-graph",
+      "conclusion": "All and only the finite simple orientations of the specified order enter under an isomorphic presentation.",
+      "definitions": "Transport along a bijection with Fin 11 preserves arcs, labels, and underlying adjacency. Std.Asymm excludes loops and two opposite arcs.",
+      "dependencies": "Section 1.1 before Definition 1.1 and Mathlib's Digraph.",
+      "hypotheses": "Exactly eleven vertices and one orientation per present unordered edge.",
+      "nonvacuity": "Both the reconstructed 17-arc baseline witness and the 18-arc connected witness have asymmetric adjacency on Fin 11.",
+      "quantifiers": "Feasibility ranges over every adjacency relation on an eleven-element carrier, with its labeling existentially quantified.",
+      "scope_and_credit": "Aceska et al., arXiv:2611.10196v1, §1.1. Both clauses of Question 1.15 specialize to the same carrier size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices with zero incoming or outgoing neighbors have an empty sum. Both endpoint labels 1 and 11 are included.",
+      "clause": "ddm-labeling",
+      "conclusion": "The incidence and weight tests reproduce Definitions 1.1–1.2. Weighted cancellation forces the common integer to zero.",
+      "definitions": "The interval is inclusive. The weight is the incoming sum minus the outgoing sum, each over the labels of the respective neighbor vertices.",
+      "dependencies": "Definitions 1.1–1.2, Set.BijOn, Set.Icc, and the weight definition of Target.lean.",
+      "hypotheses": "Every vertex receives a distinct label from 1 through 11 and all labels occur.",
+      "nonvacuity": "Both witnesses use label v.val + 1 at each vertex, with weight zero everywhere.",
+      "quantifiers": "One bijective labeling and one common integer are required for all vertices of each feasible orientation.",
+      "scope_and_credit": "This is the consecutive integer labeling of Aceska et al., following Altman et al. The published comparison uses the same labeling on both graph classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair with no arc contributes zero. Loop and opposite-arc exclusions come from the feasibility hypotheses.",
+      "clause": "arc-count",
+      "conclusion": "arcCount measures the same quantity as the arc count in Question 1.15 and Definition 1.13.",
+      "definitions": "An ordered adjacent pair gives one arc, with its first vertex as the tail.",
+      "dependencies": "The ordered adjacency subtype and Fintype.card.",
+      "hypotheses": "Asymmetry makes these arcs in bijection with the edges of the underlying graph.",
+      "nonvacuity": "The paper companion matrix provides exactly 17 such pairs, and the certified connected witness supplies 18.",
+      "quantifiers": "The subtype contains every ordered adjacent pair, once.",
+      "scope_and_credit": "Arc counts in Definition 1.13, Theorem 1.14 and Question 1.15 use this same convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness attains equality. The degree sum forces at least 17, and the exhaustive signed-row certificate excludes connectedness at 17.",
+      "clause": "connected-minimum",
+      "conclusion": "The minimum among order-eleven connected DDMOGs is exactly 18.",
+      "definitions": "Connected means reachability in D.toSimpleGraphInclusive after forgetting arc directions.",
+      "dependencies": "Question 1.15 first clause and the preceding search observation. TrureTuring's connectedArcCounts11_isLeast at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves the result.",
+      "hypotheses": "The graph has order eleven, asymmetric adjacency and a DDM labeling. Underlying connectedness implies positive degree at every vertex at this order.",
+      "nonvacuity": "The fixed TrureTuring theorem supplies an explicit connected orientation with 18 arcs and a verified labeling.",
+      "quantifiers": "The first part of IsLeast requires an eligible 18-arc witness. The second bounds every feasible arc count from below.",
+      "scope_and_credit": "Aceska, Lort and Ripperger already asked the general connected minimum in arXiv:2606.16001v1 §4. Aceska, Lort, Ripperger and Wilcher posed the combined Question 1.15 in arXiv:2611.10196v1. TrureTuring established the order-eleven connected minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The baseline permits disconnected graphs with positive degree everywhere. The published companion witness has two components.",
+      "clause": "comparison-with-ms",
+      "conclusion": "The no-isolate minimum is exactly 17 and the connectedness requirement raises the minimum by one arc.",
+      "definitions": "The no-isolate condition gives the nontrivial DDMOG class of §1.1. Together the two IsLeast conjuncts give the comparison 18 minus 17 equals 1.",
+      "dependencies": "Definition 1.13, Theorem 1.14 and Table 2, Lemma 3.1, Proposition 3.2 and the pinned 17-arc dataset cited via reference [13].",
+      "hypotheses": "Both classes retain exact order eleven, asymmetry, the same DDM labeling requirement and the same arc count.",
+      "nonvacuity": "The fixed companion matrix has 17 arcs and no isolates. Lemma 3.1 gives 33 at most twice the arc count at order eleven.",
+      "quantifiers": "Every vertex has an undirected neighbor. IsLeast requires an eligible 17-arc example and a lower bound for all eligible graphs.",
+      "scope_and_credit": "The four paper authors established the baseline and asked the comparison in Question 1.15. Their companion data is credited to Zach Wilcher. The proof adapter verifies the baseline example and applies the general Lean degree bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d483587f8b416501605950119c43b616eb7b7b14405e7910ff91e9f46df3e741",
+  "repository": "lean4human/L4H-20261208-090945-242F-ConnectedDDMOGMinimumArcsOrder11",
+  "reviewer_operation": "site-review-ZMvjQiD7Odxc7tszYPXgeUl6iiIvCsO38bzRJM3daSE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 6 November 2026 arXiv:2611.10196v1 paper asks both for the connected minimum and for the orders where it differs from MS(n). Its order-eleven observation reports a search outcome. Theorem 1.14, Table 2 and the companion dataset establish the 17-arc baseline. The frozen bilingual publication states the 11-vertex specialization explicitly, and the exact Target.lean gives membership and lower-bound obligations for both classes. The certified 18-arc connected result addresses the first clause and the two proved values decide the comparison. The three-author arXiv:2606.16001v1 §4 supplies earlier provenance for the first clause. The four-author §1.2 remains the source of the combined Question 1.15 as registered.",
+  "source_digest": "a456993eac7ec8cdfda553dd13fe9410e7cb6f1b2204da26582f45dbc9e34812",
+  "target_id": "proposition"
+}
