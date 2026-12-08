@@ -24,6 +24,30 @@
           "value": "在 11 阶，要求底层无向图连通使最小弧数由 17 增至 18。"
         }
       },
+      "review": {
+        "boundary_cases": "At eleven vertices every connected graph has positive degree. A no-isolate orientation can be disconnected. An admissible orientation may omit any number of underlying edges consistent with its graph class.",
+        "correspondence": {
+          "conclusion": "The connected class has least feasible arc count 18 and the class without isolated vertices has least feasible arc count 17.",
+          "correspondence": "The two IsLeast statements encode the respective witnesses and universal lower bounds. Their values yield a one-arc gap.",
+          "definitions": "Finite simple orientations, consecutive bijective integer labeling and common incoming-minus-outgoing weight follow Definitions 1.1–1.2. Definition 1.13 minimizes among DDMOGs without isolated vertices.",
+          "hypotheses": "Exactly eleven vertices, asymmetric adjacency, a DDM labeling, and the specified condition on the underlying undirected graph.",
+          "reviewer": "site-review-ZMvjQiD7Odxc7tszYPXgeUl6iiIvCsO38bzRJM3daSE",
+          "scope": "This record covers both clauses of Question 1.15 at n=11. The general positive-order question, the order 12, 24 and 25 instances, and the ornament questions have separate scopes.",
+          "source_statement": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 5, both clauses of Question 1.15 at n=11 and the preceding paragraph."
+        },
+        "dependencies": "Definitions 1.1–1.2 and 1.13, Theorem 1.14 and Table 2, Question 1.15, Lemma 3.1 and Proposition 3.2. The target uses Mathlib's asymmetric digraph adjacency, underlying simple graph, and IsLeast.",
+        "domains": "Digraph (Fin 11), labels in the integers and arc counts in the naturals. Relabeling any eleven-element carrier preserves the conditions.",
+        "evidence": {
+          "audit_sha256": "9f3dcd22e077632f96ff15a3853e1b40e1befb9e7a5843a595e9c335279e0114",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d483587f8b416501605950119c43b616eb7b7b14405e7910ff91e9f46df3e741"
+        },
+        "nonvacuity": "The two finite witnesses attain the asserted minima. The exact companion matrix and the pinned 18-arc theorem were independently read.",
+        "preparer": "site-publication-9f4f1048b27a311b703af88d3303097965f46b8e",
+        "reviewer": "site-review-ZMvjQiD7Odxc7tszYPXgeUl6iiIvCsO38bzRJM3daSE",
+        "source_sha256": "a456993eac7ec8cdfda553dd13fe9410e7cb6f1b2204da26582f45dbc9e34812",
+        "target_digest": "60b48f29f81465b5cc63f216d810198d7544360bd7c071cf2e4fa586168e9947"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "9f4f1048b27a311b703af88d3303097965f46b8e",
         "sha256": "a456993eac7ec8cdfda553dd13fe9410e7cb6f1b2204da26582f45dbc9e34812"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "60b48f29f81465b5cc63f216d810198d7544360bd7c071cf2e4fa586168e9947"
     }
   }
